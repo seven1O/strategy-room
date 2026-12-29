@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<title>STRATEGY ROOM</title>
+<style>
+:root {
+  --bg:#080b09;
+  --panel:#111713;
+  --panel2:#151e18;
+  --green:#35d07f;
+  --muted:#89958d;
+  --white:#edf5ef;
+  --border:#26352b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header {
+  padding:25px 20px 18px;
+  border-bottom:1px solid var(--border);
+}
+.logo {font-size:12px;letter-spacing:4px;color:var(--green);font-weight:800}
+h1 {font-size:26px;margin:10px 0 4px;letter-spacing:1px}
+.subtitle {font-size:12px;color:var(--muted)}
+main {padding:20px;max-width:700px;margin:auto}
+.section-title {
+  font-size:11px;letter-spacing:2px;color:var(--muted);
+  margin:24px 0 12px;font-weight:700
+}
+.status {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;padding:16px;
+}
+.status-top {display:flex;justify-content:space-between;align-items:center}
+.dot {width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+.small {font-size:11px;color:var(--muted)}
+.modes {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;padding:15px 12px;
+  color:var(--white);text-align:left;min-height:105px;
+  cursor:pointer;
+}
+.mode:active,.mode.selected {border-color:var(--green);background:var(--panel2)}
+.mode .symbol {font-size:20px;margin-bottom:10px}
+.mode strong {display:block;font-size:13px}
+.mode span {font-size:10px;color:var(--muted)}
+.wide {grid-column:1/-1;min-height:85px}
+button {font:inherit}
+.primary {
+  width:100%;border:0;border-radius:11px;padding:15px;
+  background:var(--green);color:#07110a;font-weight:800;
+  margin-top:14px;cursor:pointer
+}
+.secondary {
+  background:var(--panel2);border:1px solid var(--border);
+  color:var(--white);border-radius:10px;padding:11px;
+  cursor:pointer
+}
+.stats {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat {background:var(--panel);border:1px solid var(--border);padding:13px;border-radius:12px}
+.stat b {font-size:19px;display:block;margin-top:7px}
+.hidden {display:none!important}
+#game {margin-top:18px}
+.event {background:var(--panel2);border-left:3px solid var(--green);padding:14px;border-radius:8px;margin:12px 0}
+footer {padding:25px;text-align:center;color:#657169;font-size:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">STRATEGY ROOM</div>
+  <h1>Centro de estrategia</h1>
+  <div class="subtitle">SIMULADOR DE DECISIONES · VERSIÓN 0.1</div>
+</header>
+
+<main>
+  <div class="status">
+    <div class="status-top">
+      <strong>Centro de mando</strong>
+      <span class="small"><i class="dot"></i>SISTEMA LOCAL</span>
+    </div>
+    <p class="small">Selecciona un escenario, toma decisiones y observa sus consecuencias.</p>
+  </div>
+
+  <div id="menu">
+    <div class="section-title">01 / SELECCIONAR MODALIDAD</div>
+    <div class="modes">
+      <button class="mode" data-mode="business">
+        <div class="symbol">▣</div>
+        <strong>Business Simulator</strong>
+        <span>Empresas y mercados</span>
+      </button>
+      <button class="mode" data-mode="politics">
+        <div class="symbol">⌂</div>
+        <strong>Political Simulator</strong>
+        <span>Gobierno y política</span>
+      </button>
+      <button class="mode" data-mode="military">
+        <div class="symbol">◈</div>
+        <strong>Military Strategy</strong>
+        <span>Recursos y preparación</span>
+      </button>
+      <button class="mode" data-mode="city">
+        <div class="symbol">▤</div>
+        <strong>City Management</strong>
+        <span>Gestión de ciudades</span>
+      </button>
+      <button class="mode wide" data-mode="economy">
+        <div class="symbol">⌁</div>
+        <strong>Economic Simulator</strong>
+        <span>Producción, inflación y economía</span>
+      </button>
+    </div>
+
+    <div class="section-title">02 / TIPO DE PARTIDA</div>
+    <div class="modes">
+      <button class="mode selected" data-start="sandbox">
+        <strong>Sandbox</strong><span>Mundo libre</span>
+      </button>
+      <button class="mode" data-start="scenario">
+        <strong>Escenarios</strong><span>Situaciones predefinidas</span>
+      </button>
+    </div>
+    <button class="primary" id="start">INICIAR SIMULACIÓN →</button>
+  </div>
+
+  <div id="game" class="hidden">
+    <button class="secondary" id="back">← Volver al menú</button>
+    <div class="section-title">PANEL DE SIMULACIÓN</div>
+    <h2 id="gameTitle">Simulación</h2>
+    <div class="small" id="gameType">Sandbox · Turno 1</div>
+    <div class="stats" id="stats" style="margin-top:15px"></div>
+    <div class="section-title">REGISTRO DE EVENTOS</div>
+    <div id="log" class="event">La simulación ha comenzado. Esperando decisiones.</div>
+    <button class="primary" id="next">AVANZAR UN TURNO →</button>
+    <button class="secondary" id="save" style="width:100%;margin-top:10px">GUARDAR PARTIDA</button>
+  </div>
+</main>
+<footer>STRATEGY ROOM · SIMULACIÓN ESTRATÉGICA</footer>
+
+<script>
+const modes = {
+ business:{title:"Business Simulator",names:["Capital","Ingresos","Reputación","Cuota de mercado"],values:[10000000,2500000,50,10],units:[" CLP"," CLP"," /100","%"]},
+ politics:{title:"Political Simulator",names:["Tesorería","PIB","Aprobación","Estabilidad"],values:[500000000,1000000000,50,70],units:[" CLP"," CLP","%"," /100"]},
+ military:{title:"Military Strategy",names:["Presupuesto","Suministros","Preparación","Moral"],values:[100000000,70,50,65],units:[" CLP"," /100"," /100"," /100"]},
+ city:{title:"City Management",names:["Presupuesto","Población","Empleo","Satisfacción"],values:[200000000,100000,85,60],units:[" CLP","","%"," /100"]},
+ economy:{title:"Economic Simulator",names:["Reservas","Producción","Inflación","Confianza"],values:[500000000,100,5,60],units:[" CLP"," /100","%"," /100"]}
+};
+let selected="business",startType="sandbox",turn=1,current=null;
+
+document.querySelectorAll("[data-mode]").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("selected"));
+  b.classList.add("selected");selected=b.dataset.mode;
+ };
+});
+document.querySelectorAll("[data-start]").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll("[data-start]").forEach(x=>x.classList.remove("selected"));
+  b.classList.add("selected");startType=b.dataset.start;
+ };
+});
+function render(){
+ const m=current;
+ document.getElementById("stats").innerHTML=m.names.map((n,i)=>
+ `<div class="stat"><span class="small">${n}</span><b>${Number(m.values[i]).toLocaleString("es-CL")}${m.units[i]}</b></div>`
+ ).join("");
+}
+function log(message){
+ document.getElementById("log").textContent=message;
+}
+document.getElementById("start").onclick=()=>{
+ current=JSON.parse(JSON.stringify(modes[selected]));
+ turn=1;
+ document.getElementById("menu").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ document.getElementById("gameTitle").textContent=current.title;
+ document.getElementById("gameType").textContent=(startType==="sandbox"?"Sandbox":"Escenario inicial")+" · Turno 1";
+ render();
+ log("Partida iniciada. Tus decisiones determinarán el desarrollo de la simulación.");
+};
+document.getElementById("next").onclick=()=>{
+ turn++;
+ current.values=current.values.map((v,i)=>{
+  let change=[0.02,0.015,1,1][i];
+  return i<2?Math.round(v*(1+change)):Math.min(100,Math.max(0,v+(Math.random()>.5?1:-1)));
+ });
+ document.getElementById("gameType").textContent=(startType==="sandbox"?"Sandbox":"Escenario inicial")+" · Turno "+turn;
+ render();
+ log("Turno "+turn+": los indicadores han cambiado. Esta versión utiliza variaciones provisionales; todavía no representa un modelo económico o político validado.");
+};
+document.getElementById("save").onclick=()=>{
+ try{
+  localStorage.setItem("strategyRoomSave",JSON.stringify({current,turn,startType,selected}));
+  log("Partida guardada en este dispositivo.");
+ }catch(e){log("No se pudo guardar la partida.");}
+};
+document.getElementById("back").onclick=()=>{
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("menu").classList.remove("hidden");
+};
+</script>
+</body>
+</html>
